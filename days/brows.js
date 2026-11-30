@@ -47,11 +47,11 @@
   }
 
   const CONTESTANTS = {
-    caterpillars: { name: "the caterpillars", tag: "they wiggle" },
-    sharpie:      { name: "the sharpie",      tag: "always surprised" },
-    unibrow:      { name: "the unibrow",      tag: "just one" },
-    rock:         { name: "the people's brow", tag: "🤨" },
-    amy:          { name: "Amy Wu",           tag: "wu" },
+    caterpillars: { name: "the caterpillars" },
+    sharpie:      { name: "the sharpie" },
+    unibrow:      { name: "the unibrow" },
+    rock:         { name: "the people's brow" },
+    amy:          { name: "Amy Wu" },
   };
   const ROUNDS = [
     ["caterpillars", "sharpie"],
@@ -82,7 +82,7 @@
         '<circle cx="30" cy="14" r="2.6" fill="var(--rose)"/></svg>' +
       "</div>" +
       '<div class="bw-frame"><div class="bw-canvas"><img class="bw-face" alt="Amy" draggable="false"><img class="bw-brow" alt="" draggable="false"></div></div>' +
-      '<div class="bw-plaque"><b>best brows 2026</b><span>Amy Wu · not for sale</span></div>' +
+      '<div class="bw-plaque"><b>best brows 2026</b><span>Amy Wu</span></div>' +
     "</div>" +
     '<span class="sd-line bw-line" role="status">pick the better brows</span>' +
     '<div class="sd-actions bw-btns" hidden>' +
@@ -111,7 +111,7 @@
     const pic = who === "amy"
       ? '<div class="bw-pic photo"><img alt="" draggable="false"></div>'
       : '<div class="bw-pic">' + browSVG(who) + "</div>";
-    card.innerHTML = pic + '<span class="bw-name">' + c.name + '</span><span class="bw-tag">' + c.tag + "</span>";
+    card.innerHTML = pic + '<span class="bw-name">' + c.name + "</span>";
     card.setAttribute("aria-label", "vote for " + c.name);
     if (who === "amy") S.photo(card.querySelector("img"), FACE);
     card.className = "bw-card " + (card === cardA ? "a" : "b") + " enter";
@@ -201,7 +201,7 @@
     round = 0; holder = null; zoom = 0;
     enhanceBtn.disabled = false;
     canvas.classList.remove("zoom", "crop");
-    plaque.innerHTML = "<b>best brows 2026</b><span>Amy Wu · not for sale</span>";
+    plaque.innerHTML = "<b>best brows 2026</b><span>Amy Wu</span>";
     champ.hidden = true;
     btns.hidden = true;
     arena.hidden = false;
