@@ -1,0 +1,62 @@
+/* DRAWN · Dec 3 — the sketch draws itself in. Scoped to .dr */
+.dr { text-align: center; }
+.dr [hidden] { display: none !important; }
+.dr-paper {
+  position: relative;
+  width: 240px;
+  margin: 0 auto;
+  padding: 10px;
+  background: #FBF8F1;
+  border: 1px solid rgba(107, 81, 66, 0.15);
+  box-shadow: 0 6px 16px rgba(62, 44, 35, 0.14);
+  transform: rotate(-1deg);
+}
+.dr-canvas, .dr-fallback { display: block; width: 100%; height: auto; }
+.dr-canvas { aspect-ratio: 3 / 4; }
+
+.dr-pencil {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.2));
+}
+.dr-paper.drawing .dr-pencil { opacity: 1; }
+
+.dr-polaroid {
+  position: absolute;
+  right: -26px;
+  bottom: -22px;
+  width: 104px;
+  padding: 5px 5px 4px;
+  border: 0;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  box-shadow: 0 6px 14px rgba(62, 44, 35, 0.28);
+  opacity: 0;
+  transform: translateY(-30px) rotate(-14deg);
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1), width 0.45s ease, right 0.45s ease, bottom 0.45s ease;
+}
+.dr-polaroid.in { opacity: 1; transform: rotate(7deg); pointer-events: auto; }
+.dr-polaroid.big { width: 250px; right: -5px; bottom: 30%; transform: rotate(-2deg); }
+.dr-polaroid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.dr-cap { display: block; padding-top: 3px; font-family: 'Great Vibes', cursive; font-size: 0.95rem; color: var(--mocha); }
+.dr-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 44px;
+  height: 14px;
+  margin-left: -22px;
+  background: rgba(232, 214, 170, 0.75);
+  transform: rotate(-4deg);
+}
+.dr .sd-actions { margin-top: 1.6rem; }
+
+@media (prefers-reduced-motion: reduce) { .dr-polaroid { transition: none; } }

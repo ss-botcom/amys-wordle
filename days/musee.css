@@ -1,0 +1,113 @@
+/* MUSÉE · Dec 2 — a small gallery wall. Scoped to .ms */
+.ms { text-align: center; }
+.ms-wall {
+  position: relative;
+  height: 300px;
+  margin: 0 -0.4rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(#4C566B, #434C60 78%, #3A4255 78%);
+}
+.ms-spot {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  margin-left: -130px;
+  background: radial-gradient(ellipse at center top, rgba(255, 244, 214, 0.28), rgba(255, 244, 214, 0) 70%);
+  pointer-events: none;
+}
+.ms-art {
+  position: absolute;
+  inset: 16px 0 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ms-art.outL { animation: ms-out 0.3s ease-in forwards; --dx: -60px; }
+.ms-art.outR { animation: ms-out 0.3s ease-in forwards; --dx: 60px; }
+.ms-art.inR { animation: ms-in 0.38s ease-out both; --dx: 60px; }
+.ms-art.inL { animation: ms-in 0.38s ease-out both; --dx: -60px; }
+
+.ms-frame {
+  position: relative;
+  padding: 9px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38);
+  line-height: 0;
+}
+.ms-frame img { display: block; max-width: 220px; max-height: 176px; width: auto; height: auto; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3); }
+.ms-frame.gold { background: linear-gradient(135deg, #F3D98B, #B8862B 30%, #F5E2A6 55%, #9C6F22 80%, #E9C771); }
+.ms-frame.black { padding: 6px; background: #17151A; outline: 10px solid #F4F0E6; outline-offset: -16px; }
+.ms-frame.black img { margin: 10px; }
+.ms-frame.wood { background: linear-gradient(90deg, #7A5232, #9C6C44 40%, #6B4529 70%, #8A5E3A); }
+.ms-empty { display: none; }
+.ms-frame.blank img { display: none; }
+.ms-frame.blank .ms-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 130px;
+  height: 160px;
+  background: #E9E2D3;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: #A8987F;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.18);
+}
+.ms-frame.alarm { animation: ms-alarm 0.5s ease; }
+
+.ms-rope { position: absolute; left: 14%; right: 14%; bottom: 30px; height: 34px; pointer-events: none; z-index: 2; }
+.ms-rope::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 4px;
+  height: 18px;
+  border-bottom: 3px solid #A8323A;
+  border-radius: 0 0 50% 50%;
+}
+.ms-rope i { position: absolute; bottom: -6px; width: 5px; height: 40px; background: linear-gradient(90deg, #8F9399, #E6E8EB, #8F9399); border-radius: 3px; }
+.ms-rope i:first-child { left: 0; }
+.ms-rope i:last-child { right: 0; }
+.ms-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: repeating-linear-gradient(90deg, #C99A62 0 34px, #B8874F 34px 36px);
+  box-shadow: inset 0 3px 0 #EDE6D8;
+}
+
+.ms-plaque {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  margin-top: 0.7rem;
+  padding: 0.4rem 0.9rem;
+  min-width: 11rem;
+  background: #F7F4EE;
+  border: 1px solid rgba(107, 81, 66, 0.2);
+  border-radius: 2px;
+  text-align: left;
+  font-size: 0.68rem;
+  color: var(--mocha);
+}
+.ms-plaque b { font-family: 'Playfair Display', serif; font-size: 0.88rem; color: var(--espresso); }
+.ms-plaque em { font-size: 0.6rem; color: var(--taupe); }
+.ms .sd-btn { min-width: 3rem; font-size: 1.1rem; }
+
+@keyframes ms-out { to { opacity: 0; transform: translateX(var(--dx)); } }
+@keyframes ms-in { from { opacity: 0; transform: translateX(var(--dx)); } }
+@keyframes ms-alarm {
+  20% { transform: rotate(-2deg); box-shadow: 0 0 0 4px rgba(220, 60, 60, 0.7), 0 10px 22px rgba(0, 0, 0, 0.38); }
+  50% { transform: rotate(2deg); }
+  80% { transform: rotate(-1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) { .ms-art, .ms-frame { animation: none !important; } }
