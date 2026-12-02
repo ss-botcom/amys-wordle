@@ -1,0 +1,92 @@
+/* ATLAS · Dec 9 — the map. Scoped to .at */
+.at { text-align: center; }
+.at [hidden] { display: none !important; }
+.at-map {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  aspect-ratio: 320 / 220;
+  margin: 0 auto;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 248, 230, 0) 55%, rgba(150, 110, 60, 0.28)),
+    linear-gradient(135deg, #F2E3C2, #EAD5AA 45%, #F1E0BC);
+  box-shadow: 0 8px 20px rgba(62, 44, 35, 0.2), inset 0 0 0 1px rgba(120, 85, 40, 0.25);
+}
+.at-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.at-land { fill: rgba(196, 160, 104, 0.22); stroke: rgba(120, 85, 40, 0.45); stroke-width: 1; stroke-dasharray: 3 2; }
+.at-waves path { fill: none; stroke: rgba(80, 110, 130, 0.35); stroke-width: 1; }
+.at-compass circle { fill: none; stroke: rgba(107, 81, 66, 0.5); }
+.at-compass path { fill: rgba(150, 50, 40, 0.65); }
+.at-compass text { font: 600 8px 'Playfair Display', serif; fill: rgba(107, 81, 66, 0.8); text-anchor: middle; }
+.at-mask { stroke-dasharray: 10000; stroke-dashoffset: 10000; }
+.at-route { fill: none; stroke: #A23B32; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; }
+.at-plane { opacity: 0; transition: opacity 0.4s ease; }
+.at-plane path { fill: #3E2C23; stroke: #F2E3C2; stroke-width: 0.8; stroke-linejoin: round; }
+
+.at-pin {
+  position: absolute;
+  width: 26px;
+  height: 30px;
+  margin: -27px 0 0 -13px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-24px) scale(0.4);
+  z-index: 2;
+  pointer-events: none;
+}
+.at-pin.in { pointer-events: auto; }
+.at-pin.pulse i { animation: at-pulse 1.8s 0.6s ease-in-out infinite; }
+.at-pin.in { animation: at-drop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+.at-pin i {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 15px;
+  height: 15px;
+  margin-left: -7.5px;
+  border-radius: 50% 50% 50% 0;
+  background: radial-gradient(circle at 35% 35%, #E35A50, #A82920);
+  transform: rotate(-45deg);
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3);
+}
+.at-pin i::after { content: ""; position: absolute; left: 4.5px; top: 4.5px; width: 6px; height: 6px; border-radius: 50%; background: #FFF6E6; }
+.at-pin.q i { background: radial-gradient(circle at 35% 35%, #8DA0B8, #4E6078); }
+.at-pin span {
+  position: absolute;
+  left: 50%;
+  top: 23px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: 'Caveat', cursive;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: #3E2C23;
+  text-shadow: 0 0 3px #F2E3C2, 0 0 3px #F2E3C2;
+}
+.at-pin.on i { background: radial-gradient(circle at 35% 35%, #F2C14E, #C8901E); }
+
+.at-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132px;
+  padding: 7px 7px 4px;
+  margin: -92px 0 0 -66px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  z-index: 5;
+  cursor: pointer;
+}
+.at-card img { display: block; width: 100%; height: 128px; object-fit: cover; background: #F3E8D2; }
+.at-card span { display: block; padding-top: 3px; font-family: 'Caveat', cursive; font-size: 1.15rem; color: #3E2C23; }
+.at-card.pop { animation: at-card 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+
+@keyframes at-drop { to { opacity: 1; transform: none; } }
+@keyframes at-pulse { 0%, 100% { transform: rotate(-45deg) scale(1); } 50% { transform: rotate(-45deg) scale(1.25); } }
+@keyframes at-card { from { opacity: 0; transform: scale(0.5) rotate(-10deg); } to { opacity: 1; transform: rotate(-2deg); } }
+
+@media (prefers-reduced-motion: reduce) { .at-pin { opacity: 1; transform: none; } .at-pin.in, .at-card.pop { animation: none; } }

@@ -1,0 +1,112 @@
+/* CHRISTMAS · all of December. Scoped to body.xmas / .xm- */
+
+/* tile + key colours: pine, gold, taupe */
+body.xmas { --sage-d: #4F7F5E; --butter-d: #A8811F; --taupe-d: #8F8274; }
+
+/* ---------- header ---------- */
+body.xmas .site-header { overflow: visible; border-bottom-color: transparent; }
+body.xmas .header-inner { padding-top: calc(1rem + 20px); }
+.xm-lights { position: absolute; left: 0; right: 0; top: 0; height: 34px; overflow: hidden; pointer-events: none; z-index: 11; }
+.xm-lights svg { display: block; }
+.xm-wire { stroke: #3B3A2E; }
+.xm-bulb, .xm-halo { animation: xm-twinkle 2.2s ease-in-out infinite; }
+.xm-halo { opacity: 0.45; }
+
+.xm-cup { position: relative; display: inline-flex; }
+.xm-cup .steam { display: none; }
+.xm-hat { position: absolute; left: 2px; top: -6px; width: 24px; transform: rotate(-12deg); transform-origin: 20% 90%; animation: xm-hat 4s ease-in-out infinite; }
+body.xmas .lily-icon { display: none; }
+.xm-holly { flex: 0 0 auto; }
+
+body.xmas .subtitle { font-family: 'Great Vibes', cursive; text-transform: none; letter-spacing: 0; font-size: 1.3rem; line-height: 1.1; color: #B3423A; }
+.xm-count { margin: 0.2rem 0 0; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; color: #2F5D46; }
+
+/* ---------- snow sitting on every coloured tile ---------- */
+body.xmas .tile { position: relative; }
+body.xmas .tile.correct::after, body.xmas .tile.present::after, body.xmas .tile.absent::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 12%;
+  width: 76%;
+  height: 10px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 100%, #FFFFFF 5.5px, transparent 6.5px),
+    radial-gradient(circle at 45% 100%, #FFFFFF 8px, transparent 9px),
+    radial-gradient(circle at 74% 100%, #FFFFFF 6.5px, transparent 7.5px),
+    radial-gradient(circle at 92% 100%, #FFFFFF 4px, transparent 5px);
+  filter: drop-shadow(0 1px 0 rgba(150, 170, 190, 0.45));
+}
+
+/* ---------- ink drawings ---------- */
+.xm-decor { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; color: #3E2C23; }
+.xm-decor svg { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.xm-decor .xm-fill { fill: #F7F8F3; }
+.xm-bough { position: absolute; width: 58px; opacity: 0.5; }
+.xm-bough.l { left: -6px; top: 30vh; }
+.xm-bough.r { right: -6px; top: 47vh; transform: scaleX(-1); }
+.xm-side { display: none; position: absolute; bottom: 36px; width: min(calc((100vw - 34rem) / 2 - 3vw), 340px); opacity: 0.85; }
+.xm-side.l { left: 2vw; }
+.xm-side.r { right: 2vw; }
+.xm-lampglow { animation: xm-glow 3s ease-in-out infinite; }
+@media (min-width: 1000px) {
+  .xm-side { display: block; }
+  .xm-bough { display: none; }
+}
+.xm-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; }
+.xm-decor .xm-hill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xm-hill path { fill: #FFFFFF; stroke-opacity: 0.35; vector-effect: non-scaling-stroke; }
+.xm-decor .xm-pines { position: absolute; bottom: 30px; width: 84px; opacity: 0.6; }
+.xm-decor .xm-pines.l { left: 2%; }
+.xm-decor .xm-pines.r { right: 2%; }
+.xm-cabin { position: absolute; left: 50%; bottom: 34px; width: 66px; margin-left: -33px; opacity: 0.7; }
+.xm-moon { display: none; position: absolute; right: 8vw; top: 130px; width: 72px; opacity: 0.9; }
+
+/* ---------- night: navy, a moon, glowing windows ---------- */
+:root:has(body.xmas.tod-night) { background: #0F1522; }
+body.xmas.tod-night { background: linear-gradient(#0F1522, #18223A 70%, #1E2A44); color: #F3EADB; }
+body.xmas.tod-night .themed {
+  --latte: #131A28;
+  --espresso: #F6EEDF;
+  --mocha: #B9C3D6;
+  --border: #2E3A55;
+  --key: #2C3752;
+  --lily: #161E30;
+  --tile-border: #2E3A55;
+  --header-bg: rgba(15, 21, 34, 0.82);
+}
+body.xmas.tod-night { --taupe-d: #3A4560; }
+body.xmas.tod-night .xm-wire { stroke: #6E6A57; }
+body.xmas.tod-night .xm-halo { opacity: 0.9; transform: scale(1.3); transform-box: fill-box; transform-origin: center; }
+body.xmas.tod-night .subtitle { color: #F0A49C; }
+body.xmas.tod-night .xm-count { color: #8FD3A8; }
+body.xmas.tod-night .xm-decor { color: #F3EADB; }
+body.xmas.tod-night .xm-decor .xm-fill { fill: #1E2A44; }
+body.xmas.tod-night .xm-bough { opacity: 0.32; }
+body.xmas.tod-night .xm-hill path { fill: #DCE6F2; stroke-opacity: 0; }
+body.xmas.tod-night .xm-decor .xm-pines, body.xmas.tod-night .xm-cabin { color: #0F1522; opacity: 0.8; }
+body.xmas.tod-night .xm-window { fill: #FFC94A; filter: drop-shadow(0 0 4px #FFC94A); }
+@media (min-width: 700px) { body.xmas.tod-night .xm-moon { display: block; } }
+body.xmas.tod-night .xm-side { opacity: 0.6; }
+
+/* ---------- the note as a Christmas card ---------- */
+body.xmas #modal-card {
+  border: 1.5px solid #C9A23A;
+  box-shadow: inset 0 0 0 5px #FFFFFF, inset 0 0 0 6px #C9A23A, 0 20px 50px rgba(62, 44, 35, 0.22);
+}
+body.xmas #modal-card::before { background: linear-gradient(90deg, #3E8A5C, #E0B23E, #D6453B); }
+.xm-wreath { width: 86px; margin: -0.8rem auto 0.3rem; }
+.xm-wreath svg { display: block; width: 100%; height: auto; }
+.xm-corner { position: absolute; top: 12px; width: 40px; height: 33px; z-index: 1; pointer-events: none; }
+.xm-corner.l { left: 12px; }
+.xm-corner.r { right: 12px; transform: scaleX(-1); }
+body.xmas .divider-heart > svg:first-child { display: none; }
+body.xmas .signature { color: #B3423A; }
+body.xmas #modal-close { background: #2F5D46; border-color: #2F5D46; color: #FFFFFF; }
+
+@keyframes xm-twinkle { 0%, 100% { opacity: 1; } 45% { opacity: 0.45; } 55% { opacity: 0.5; } }
+@keyframes xm-hat { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(-6deg); } }
+@keyframes xm-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+
+@media (prefers-reduced-motion: reduce) { .xm-bulb, .xm-halo, .xm-hat, .xm-lampglow { animation: none; } }

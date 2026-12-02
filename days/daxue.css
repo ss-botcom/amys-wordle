@@ -1,0 +1,48 @@
+/* DAXUE · Dec 7 — 大雪. Scoped to .dx */
+.dx { text-align: center; }
+.dx-stage { z-index: 95; background: radial-gradient(ellipse at 50% 30%, #2B3A55, #121826 75%); justify-content: flex-end; padding-bottom: 7rem; }
+.dx-stage .sd-say { color: #E8EEF7; font-size: 2.1rem; position: relative; z-index: 2; }
+.dx-stage .sd-skip { color: #7E8AA0; }
+.dx-sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.dx-globe { position: relative; width: 200px; margin: 0 auto; cursor: pointer; }
+.dx-globe.shake { animation: dx-shake 0.6s ease; }
+.dx-glass {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #9FB4C8;
+  box-shadow: inset -10px -14px 30px rgba(255, 255, 255, 0.25), inset 10px 10px 30px rgba(0, 30, 60, 0.35), 0 10px 24px rgba(30, 40, 60, 0.25);
+}
+.dx-glass img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.92); }
+.dx-glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dx-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 30% 22%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 32%);
+  pointer-events: none;
+}
+.dx-base {
+  position: relative;
+  width: 170px;
+  height: 40px;
+  margin: -14px auto 0;
+  border-radius: 8px 8px 16px 16px;
+  background: linear-gradient(#7A4E2D, #5A3820);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dx-base span { font-family: 'Great Vibes', cursive; font-size: 1.25rem; color: #F3D98B; }
+
+@keyframes dx-shake {
+  15% { transform: translateX(-8px) rotate(-5deg); }
+  35% { transform: translateX(8px) rotate(5deg); }
+  55% { transform: translateX(-5px) rotate(-3deg); }
+  75% { transform: translateX(3px) rotate(1deg); }
+}

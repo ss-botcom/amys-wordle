@@ -17,14 +17,14 @@
 
   /* frame: gold · black · wood. src: null = empty frame */
   const ROOM = [
-    { src: "musee/museum.jpg",     frame: "gold",  title: "Two Ladies",       sub: "same pose. one is a painting" },
-    { src: "musee/shanghai.jpg",   frame: "black", title: "Shanghai, Night",  sub: "dressed up" },
-    { src: "musee/dc.jpg",         frame: "wood",  title: "Reflecting Pool",  sub: "DC, the walk to the hike" },
-    { src: "musee/nyc.jpg",        frame: "gold",  title: "Bull, with Wu",    sub: "New York" },
-    { src: "musee/pittsburgh.jpg", frame: "black", title: "Mt Washington",    sub: "wasn't looking at the view" },
-    { src: "musee/providence.jpg", frame: "wood",  title: "Providence",       sub: "thanksgiving" },
-    { src: "musee/lake.jpg",       frame: "gold",  title: "On the Lake",      sub: "boat day" },
-    { src: null,                   frame: "gold",  title: "Untitled",         sub: "next trip. reserved" },
+    { src: "musee/museum.jpg",     frame: "gold",  title: "Two Ladies" },
+    { src: "musee/shanghai.jpg",   frame: "black", title: "Shanghai, Night" },
+    { src: "musee/dc.jpg",         frame: "wood",  title: "Reflecting Pool" },
+    { src: "musee/nyc.jpg",        frame: "gold",  title: "Bull, with Wu" },
+    { src: "musee/pittsburgh.jpg", frame: "black", title: "Mt Washington" },
+    { src: "musee/providence.jpg", frame: "wood",  title: "Providence" },
+    { src: "musee/lake.jpg",       frame: "gold",  title: "On the Lake" },
+    { src: null,                   frame: "gold",  title: "Untitled" },
   ];
   const GUARD = ["no touching :)", "ma'am", "MA'AM", "ok fine"];
 
@@ -35,7 +35,7 @@
       '<div class="ms-rope" aria-hidden="true"><i></i><i></i></div>' +
       '<div class="ms-floor" aria-hidden="true"></div>' +
     "</div>" +
-    '<div class="ms-plaque"><b></b><span></span><em>Amy Wu &amp; me</em></div>' +
+    '<div class="ms-plaque"><b></b></div>' +
     '<div class="sd-actions">' +
       '<button class="sd-btn ms-prev" type="button" aria-label="previous">‹</button>' +
       '<button class="sd-btn main ms-next" type="button" aria-label="next">›</button>' +
@@ -46,7 +46,6 @@
   const frame = plate.querySelector(".ms-frame");
   const img = frame.querySelector("img");
   const plaqueTitle = plate.querySelector(".ms-plaque b");
-  const plaqueSub = plate.querySelector(".ms-plaque span");
   const count = plate.querySelector(".sd-count");
 
   let i = 0, touches = 0, moving = false;
@@ -57,7 +56,6 @@
     if (p.src) S.photo(img, p.src);
     else img.removeAttribute("src");
     plaqueTitle.textContent = p.title;
-    plaqueSub.textContent = p.sub;
     count.textContent = i + 1 + " / " + ROOM.length;
   }
 

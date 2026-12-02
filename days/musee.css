@@ -90,11 +90,11 @@
   gap: 0.05rem;
   margin-top: 0.7rem;
   padding: 0.4rem 0.9rem;
-  min-width: 11rem;
+  min-width: 8rem;
   background: #F7F4EE;
   border: 1px solid rgba(107, 81, 66, 0.2);
   border-radius: 2px;
-  text-align: left;
+  text-align: center;
   font-size: 0.68rem;
   color: var(--mocha);
 }

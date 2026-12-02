@@ -1084,169 +1084,28 @@
      so a fully filled calendar runs forever).
    - `word` must be exactly 5 letters. Guesses aren't dictionary-checked,
      so invented words are fine too. Stray spaces get trimmed automatically.
-   - Accents are fine (Râler is played as RALER). Other scripts like Chinese
+   - Accents are fine (é is played as E). Other scripts like Chinese
      can't be typed, so put a typeable word in `word` and the fancy version
-     in an optional `display`, e.g. { word: "QINAI", display: "QINAI · 亲爱", ... }
+     in an optional `display`, e.g. { word: "XXXXX", display: "XXXXX · 字字", ... }
    - `message` is the note revealed in the pop-up when the round ends.
    - Any date not listed below automatically falls back to FALLBACK_WORDS,
      so the game never breaks.
-   - Currently filled: July 21 through January 16. Add more any
-     time using the same format:
+   - Past words are kept offline, not here. Add more any time using
+     the same format:
      "MM-DD": { word: "XXXXX", message: "Your note to Amy here." },
    ========================================================================== */
 
 const WORDS = {
-  /* ================= JULY ================= */
-  "07-21": { word: "HELLO", message: "Welcome to your Wordle, Amy — day one. A word a day, every day, and every single one is a reason I love you. Hello, my love. There are 179 more where this came from." },
-  "07-22": { word: "HONEY", message: "Sweet, warm, and somehow makes everything better — you or actual honey?" },
-  "07-23": { word: "LIGHT", message: "You are the light I look for at the end of every long day. Rooms are brighter when you walk into them, and so am I." },
-  "07-24": { word: "HAPPY", message: "HAPPY BIRTHDAY, AMY! Today's word required exactly zero brainstorming. I hope this day is even half as wonderful as you've made my life — now go celebrate. And no, this Wordle is not your whole present. I'm not that brave." },
-  "07-25": { word: "GRACE", message: "You carry yourself with such grace I've never seen in anyone else. And it's your sister's name..." },
-  "07-26": { word: "SWEAT", message: "The perfect word to describe you :) Did I spell sweet wrong?" },
-  "07-27": { word: "HIKES", message: "Can't believe we walked to a hike in DC... But with you I'd go every day :)" },
-  "07-28": { word: "LATTE", message: "Send me a picture of your Latte art, love" },
-  "07-29": { word: "BALLS", message: "__" },
-  "07-30": { word: "ANGEL", message: "You look out for me, you believe in me, you forgive me when I'm being ridiculous. If that's not an angel, I don't know what is." },
-  "07-31": { word: "OLDER", message: "In the words of the Moganshan Didi Driver: '你比你男朋友大几岁啊'" },
-  /* ================= AUGUST ================= */
-  "08-01": { word: "GUESS", message: "Six months since I stopped guessing whether you felt the same. Best answer I ever got. Happy 6 months, love :)" },
-  "08-02": { word: "SIMPS", message: "Can you believe you're my biggest simp? :)" },
-  "08-03": { word: "DRIVE", message: "I'd drive you anywhere:) But I can't wait to passenger prince for you soon" },
-  "08-04": { word: "DREAM", message: "You're the dream I didn't know I was allowed to have :)" },
-  "08-05": { word: "AMYWU", message: "LOOK IT FITS!" },
-  "08-06": { word: "ICHEN", message: "Can't believe this wasn't your first guess after yesterday's word Wu...." },
-  "08-07": { word: "ADORE", message: "I adore you, Wu :)" },
-  "08-08": { word: "MAGIC", message: "I didn't really believe in magic until you made ordinary trips to grocery stores magical :))" },
-  "08-09": { word: "ROSES", message: "Roses are red, violets are blue, sunflowers are yellow, I bet you were expecting something romantic but no, here's some gardening facts. " },
-  "08-10": { word: "BELLE", message: "Surprise :) There's French too, Ma Belle " },
-  "08-11": { word: "BERRY", message: "Why do you like strawberries?" },
-  "08-12": { word: "QINAI", display: "QINAI · 亲爱", message: "Chinese plot twist. You've been getting too many right. " },
-  "08-13": { word: "WUUUU", message: "WUUUUUUUUUUUUUUUUU bet you didn't get this one either :)" },
-  "08-14": { word: "TEETH", message: "Did you brush love?" },
-  "08-15": { word: "LUCKY", message: "My Lucky Charm :)" },
-  "08-16": { word: "CHERI", message: "Mon Chéri :) Time to think trilingually :)" },
-  "08-17": { word: "NOSES", message: "I've seen a lot of noses. But yours is best :>) Now give it a nice big click" },
-  "08-18": { word: "MOMMY", message: "No words... Why was this your guess" },
-  "08-19": { word: "SODAS", message: "Are you a soda? Because you look soda-licious" },
-  "08-20": { word: "SNORE", message: "ZZZZZZzzzzzzzzzzzzzzzzzz" },
-  "08-21": { word: "PHONE", message: "Pick up, I'm calling in 5. " },
-  "08-22": { word: "MISSU", message: "Maybe it's not a real word but its a real feeling :)" },
-  "08-23": { word: "MOCHA", message: "Can't believe that's all I used to drink before I met you..." },
-  "08-24": { word: "FALLS", message: "I falls for you" },
-  "08-25": { word: "TOAST", message: "Are you toast because I loaf you" },
-  "08-26": { word: "DROOL", message: "You drool a little sometimes when you sleep" },
-  "08-27": { word: "MOIST", message: "No reason..." },
-  "08-28": { word: "SUSHI", message: "Can't believe I got a sidehug at Hama Sushi. " },
-  "08-29": { word: "PARKS", message: "Century Park :0" },
-  "08-30": { word: "PRIZE", message: "People spend their whole lives chasing some big prize. I got mine early :)." },
-  "08-31": { word: "GOONS", message: "Verb. A hired thug or violent criminal paid to threaten or hurt people." },
-  /* ================= SEPTEMBER ================= */
-  "09-01": { word: "SEVEN", message: "Happy 7 months love :)" },
-  "09-02": { word: "BUTTS", message: "Wu?" },
-  "09-03": { word: "BERRY", message: "I love you berry much wu" },
-  "09-04": { word: "LeCul", message: "Wu? Again in French? " },
-  "09-05": { word: "RIGHT", message: "Look to your right. I'm here :)" },
-  "09-06": { word: "PATCH", message: "Off to the pumpkin farmers..." },
-  "09-07": { word: "ROADS", message: "I'd take any road to get to wu" },
-  "09-08": { word: "CREAM", message: "You're the cream in my coffee — technically optional, but everything is smoother, sweeter, and better with you in it." },
-  "09-09": { word: "APPLE", message: "I promise I'll eat your apple soon..." },
-  "09-10": { word: "FREAK", message: "Freaky Wu" },
-  "09-11": { word: "Cwtch", message: "Adj. A Welsh word meaning a loving, welcoming hug or a safe place. (You)" },
-  "09-12": { word: "BEANS", message: "The best coffee starts with the best beans, and the best days start with you. This is science. Don't question it." },
-  "09-13": { word: "KNEAD", message: "I knead Wu." },
-  "09-14": { word: "CREPE", message: "One day I'm taking you to Paris for real crêpes. Until then, my questionable pan skills are yours every weekend." },
-  "09-15": { word: "PASTA", message: "Date night rule: when in doubt, pasta. You, me, one big plate, and absolutely zero regrets about sharing." },
-  "09-16": { word: "CHUDS", message: "Can we be :)" },
-  "09-17": { word: "MAPLE", message: "Would maple syrup go well in coffee." },
-  "09-18": { word: "Râler", message: "Your professional raler :) ( French Word)" },
-  "09-19": { word: "BREST", message: "Not the opposite of crest apparently." },
-  "09-20": { word: "Drone ", message: "Can't believe you didn't join drone club :(" },
-  "09-21": { word: "Bisou ", message: " I Bisou so much" },
-  "09-22": { word: "OLIVE", message: "Olive you a lot." },
-  "09-23": { word: "GREGS", message: "I should be where greg is." },
-  "09-24": { word: "WEEKS", message: "2 more weeks :)" },
-  "09-25": { word: "CRISP", message: "Like the first crisp morning of fall — you wake up something in me that no amount of coffee ever could." },
-  "09-26": { word: "FROTH", message: "Still waiting on that latte art pic btw... so I made you some instead. Don't laugh at mine :)" },
-  "09-27": { word: "GOURD", message: "Oh my gourd you're cute" },
-  "09-28": { word: "CIDER", message: "Apple cider date when I see you? Not a question btw :)" },
-  "09-29": { word: "CALIN", message: "Câlin. French for cuddle. I'm owed a lot" },
-  "09-30": { word: "SLEPT", message: "Sleeeeeeeep" },
-  /* ================= OCTOBER ================= */
-  "10-01": { word: "EIGHT", message: "Happy 8 months Baby :)" },
-  "10-02": { word: "CLOSE", message: "Less than a week :) " },
-  "10-03": { word: "BAGEL", message: " I want bagels with you :) " },
-  "10-04": { word: "GRAPE", message: "I'm so grape-ful for you. 4 more days" },
-  "10-05": { word: "SPICY", message: "Pumpkin spice or just spicy? Both. 3 days :)" },
-  "10-06": { word: "HANDS", message: "2 days. Keep both of yours free. They're reserved :)" },
-  "10-07": { word: "NIGHT", message: "Last night of this. Tomorrow's word is the best one" },
-  /* ---- she's in Pittsburgh ---- */
-  "10-08": { word: "HIIII", message: "HIIIIIIIIIIIIII. Welcome to Pittsburgh :) Look up, I'm right here" },
-  "10-09": { word: "NEBBY", message: "Pittsburgh word of the day: nebby. Adj. Nosy. Like you reading my texts over my shoulder" },
-  "10-10": { word: "Awake", message: "Awake next to wu" },
-  "10-11": { word: "VIEWS", message: "Mt Washington view was nice I guess. Wasn't really looking at it though :)" },
-  "10-12": { word: "STAYS", message: "Can you just stay. I'll share my fries. Even the ones in the sandwich" },
-  /* ---- she left ---- */
-  "10-13": { word: "QUIET", message: "It's way too quiet here now" },
-  "10-14": { word: "AGAIN", message: "When are you coming back. Asking for me" },
-  "10-15": { word: "TIDES", message: "Tides come and go, semesters come and go, but us? We stay. That's the whole plan." },
-  "10-16": { word: "CORAL", message: "Coral takes something plain and turns it into a whole world of color. Remind you of anyone? Go look in a mirror." },
-  "10-17": { word: "SHELL", message: "You pulled me out of my shell — and it turns out the world is a lot better out here with you in it." },
-  "10-18": { word: "XIANG", message: "我想你了 ：）" },
-  "10-19": { word: "FLOSS", message: "Brushed and Flossed? " },
-  "10-20": { word: "YIPEE", message: "So cute when you say it " },
-  "10-21": { word: "TEEHE", message: "Almost as cute as Yipee :)" },
-  "10-22": { word: "SCARF", message: "Scarf time... I know its cold wu" },
-  "10-23": { word: "WOLVE", message: "AWUUUUUUUUUUUU" },
-  "10-24": { word: "CHEWS", message: "I chews you :)" },
-  "10-25": { word: "WANAN", message: "Goodnight baby" },
-  "10-26": { word: "ACORN", message: "Squirrels are out there hoarding acorns for winter. I'm doing the same thing with pictures of you :)" },
-  "10-27": { word: "PLUCK", message: "Lemme Pluck" },
-  "10-28": { word: "TIMES", message: "Your first guess? " },
-  "10-29": { word: "PEARS", message: "Wanna be my pair :)" },
-  "10-30": { word: "CANDY", message: "Trick or treat. where's my candy (medicine)" },
-  "10-31": { word: "BOOOO", message: "You're my boo :) Happy halloween wu " },
-  /* ================= NOVEMBER ================= */
-  "11-01": { word: "NINES", message: "Happy 9 months wu :) still a 10 tho" },
-  "11-02": { word: "ZAOAN", message: "早安 baby. I know you solve these in the morning :)" },
-  "11-03": { word: "AUDIO", message: "Your second guess?" },
-  "11-04": { word: "MUAHH", message: "MUAHHHHHHH" },
-  "11-05": { word: "HOODY", message: "Wearing my hoodie?" },
-  "11-06": { word: "MOCHI", message: "Squishy and sweet. Like your cheeks :)" },
-  "11-07": { word: "COMFY", message: "Saturday. Be comfy. That's an order :)" },
-  "11-08": { word: "CHESS", message: "Just need the pieces... (Minus the queen) :)" },
-  "11-09": { word: "COFFE", message: "Make another coffee :)" },
-  "11-10": { word: "SMILE", message: "😃" },
-  "11-11": { word: "SHUAI", message: "帅. Like me :)" },
-  "11-12": { word: "FRIES", message: "I want fries" },
-  "11-13": { word: "MOVIE", message: "What's our watch list for the bus" },
-  "11-14": { word: "COOKS", message: "Can you cook for me please 🙂" },
-  "11-15": { word: "FACES", message: "My favorite face to see :)" },
-  "11-16": { word: "SNACK", message: "Still have leftovers from traderJoes?" },
-  "11-17": { word: "TACOS", message: "I want hard shell tacos" },
-  "11-18": { word: "LISTS", message: "What are we eating in providence..." },
-  "11-19": { word: "COUNT", message: "1 more week until thanksgiving :)" },
-  "11-20": { word: "PACKS", message: "Start packing wu" },
-  "11-21": { word: "SLICE", message: "I want a slice of pizza in NYC" },
-  "11-22": { word: "SUSHI", message: "I want sushi too" },
-  "11-23": { word: "HUUGG", message: "Big hug soon :)" },
-  "11-24": { word: "EARLY", message: "sleep on the bus wu" },
-  "11-25": { word: "CRAWL", message: "FOOD CRAWL" },
-  "11-26": { word: "THANK", message: "Thankful for (w)u" },
-  "11-27": { word: "RHODE", message: "a rhode trip?" },
-  "11-28": { word: "LATER", message: "see you later wu :(" },
-  "11-29": { word: "SNOWY", message: "is it snowing in ithaca..." },
-  "11-30": { word: "BROWS", message: "Best brows. Not even close wu :)" },
   /* ================= DECEMBER ================= */
-  "12-01": { word: "TENTH", message: "Happy 10 months wu :) double digits" },
   "12-02": { word: "Musée", message: "Musée Wu. free entry for you :)" },
   "12-03": { word: "DRAWN", message: "us, in pencil :)" },
-  "12-04": { word: "MUSIC", message: "You're my favorite song — the one I never skip, know every word to, and still turn up every single time." },
-  "12-05": { word: "LYRIC", message: "Every love song lyric I used to roll my eyes at suddenly makes complete sense. You did that. I blame you entirely." },
-  "12-06": { word: "RHYME", message: "We just rhyme, you and me. Two different words, same sound — and it works every single time." },
-  "12-07": { word: "VERSE", message: "If my life were a poem, meeting you was the verse where it finally started making sense." },
-  "12-08": { word: "POEMS", message: "I'd write you poems, but nothing rhymes with 'the most incredible person I've ever met.' So this Wordle will have to do." },
-  "12-09": { word: "PROSE", message: "Some days deserve poetry; most days are plain prose. You make even the prose days worth rereading." },
-  "12-10": { word: "NOVEL", message: "Our story would make a great novel — slow build, great banter, and a love interest wildly out of the protagonist's league." },
+  "12-04": { word: "UNBOX", message: "check your door today :)" },
+  "12-05": { word: "FROST", message: "cold in ithaca? wear the zips :)" },
+  "12-06": { word: "TREES", message: "we're getting a real one next year" },
+  "12-07": { word: "DAXUE", display: "DAXUE · 大雪", message: "大雪 today. stay warm wu" },
+  "12-08": { word: "GRADE", message: "good luck on finals wu :)" },
+  "12-09": { word: "ATLAS", message: "all the places so far. more soon :)" },
+  "12-10": { word: "BELLS", message: "ring them :)" },
   "12-11": { word: "STORY", message: "Of all the stories I will ever get to tell, ours is my favorite — and we're only just getting to the good chapters." },
   "12-12": { word: "FABLE", message: "Every fable ends with a moral. Ours is simple: be patient, be kind, and the best person you'll ever meet might just love you back." },
   "12-13": { word: "DIARY", message: "If I kept a diary, you'd be in every entry — sometimes as the headline, always as the highlight." },
@@ -1312,21 +1171,13 @@ const dd = pad2(todayDate.getDate());
 
 /* ---------- Hidden preview mode (for you, not for Amy) ----------
    Append ?peek=MM-DD to the URL to play any date, e.g.:
-     index.html?peek=07-24   → birthday mode
-     index.html?peek=09-26   → froth day
-     index.html?peek=10-19   → floss day
-     index.html?peek=10-23   → wolf moon
-     index.html?peek=10-31   → halloween
-     index.html?peek=11-02   → zaoan (wake her up)
-     index.html?peek=10-29   → pears
-     index.html?peek=11-05   → hoody
-     index.html?peek=11-06   → mochi
-     index.html?peek=11-01   → 9 months (works on any 1st of the month)
+     index.html?peek=12-24
+     index.html?peek=01-01   → the 1st of any month is a monthsary
    The list of special days is DAY_FILES below; their code lives in days/.
    Add &fresh=1 to wipe that day's saved test progress and replay:
-     index.html?peek=09-26&fresh=1
+     index.html?peek=12-24&fresh=1
    Add &hour=HH to preview a time of day (morning 5–10, evening 17–20,
-   night 21–4), e.g. index.html?peek=10-25&hour=23
+   night 21–4), e.g. index.html?peek=12-24&hour=23
    Preview progress is stored under separate "test-" keys, so testing
    never locks or affects a real day. */
 const params = new URLSearchParams(location.search);
@@ -1340,7 +1191,7 @@ if (isPeek && params.get("fresh")) {
   try { localStorage.removeItem(storageKey); } catch (e) {}
 }
 
-/* Accents get stripped so the keyboard can type them (Râler → RALER).
+/* Accents get stripped so the keyboard can type them (Musée → MUSEE).
    Anything still not A–Z after that can't be typed at all, so it's rejected. */
 function typeable(w) {
   return String(w).normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toUpperCase();
@@ -1541,38 +1392,15 @@ setTimeOfDay(timeOfDay(hour));
 /* Big special days live in days/<name>.js + days/<name>.css and only load
    on their date. To add one: make the two files, add the date here. */
 const DAY_FILES = {
-  "09-26": "froth",
-  "09-30": "slept",
-  "10-05": "spicy",
-  "10-18": "xiang",
-  "10-19": "floss",
-  "10-21": "Amy Wu?",
-  "10-23": "wolve",
-  "10-25": "wanan",
-  "10-28": "calledit",
-  "10-29": "pears",
-  "10-30": "candy",
-  "10-31": "halloween",
-  "11-02": "zaoan",
-  "11-03": "calledit",
-  "11-05": "hoody",
-  "11-06": "mochi",
-  "11-08": "chess",
-  "11-09": "coffe",
-  "11-10": "smile",
-  "11-13": "movie",
-  "11-14": "cooks",
-  "11-15": "faces",
-  "11-19": "count",
-  "11-20": "packs",
-  "11-24": "early",
-  "11-25": "crawl",
-  "11-26": "thanksgiving",
-  "11-27": "rhode",
-  "11-29": "snowy",
-  "11-30": "brows",
   "12-02": "musee",
   "12-03": "drawn",
+  "12-04": "unbox",
+  "12-05": "frost",
+  "12-06": "trees",
+  "12-07": "daxue",
+  "12-08": "grade",
+  "12-09": "atlas",
+  "12-10": "bells",
 };
 
 /* every 1st of the month is a monthiversary (Feb 1, 2026 is where it starts) */
@@ -1587,11 +1415,7 @@ function dayFileFor(key) {
 
 /* Small touches that don't need their own file */
 const LITTLE_DAYS = {
-  "10-20": { subtitle: "Yay :)", floats: ["yipee!", "yipee!!", "yay!", "yipee"] },
-  "10-22": { subtitle: "bundle up, wu :)", ambient: ["leaves", 9, "snow", 10] },
-  "10-24": { subtitle: "chomp chomp :)", floats: ["chomp", "nom", "chews", "nom nom"] },
-  "10-27": { subtitle: "lemme pluck :)", floats: ["pluck", "pluck!", "plucked"] },
-  "11-17": { floats: ["crunch", "🌮", "crunch", "hard shell", "🌮"] },
+  // "MM-DD": { subtitle: "…", floats: ["…"], ambient: ["snow", 10] },
 };
 const little = LITTLE_DAYS[dateKey];
 if (little) {
@@ -1730,7 +1554,7 @@ const Special = {
 
 /* bump this whenever you edit a file in days/, so phones don't keep an old copy
    (preview mode always loads fresh) */
-const DAYS_VERSION = "2026-11-08";
+const DAYS_VERSION = "2026-12-02";
 function loadDay(name) {
   const v = isPeek ? Date.now() : DAYS_VERSION;
   const css = new Promise((resolve) => {
@@ -1749,7 +1573,10 @@ function loadDay(name) {
   });
   return Promise.all([css, js]);
 }
-const dayReady = Special.name ? loadDay(Special.name) : Promise.resolve();
+const dayReady = Promise.all([
+  Special.name ? loadDay(Special.name) : null,
+  playMonth === 12 ? loadDay("christmas") : null,   // December theme; delete days/christmas.* to turn it off
+]);
 
 /* ========================= STREAK ========================= */
 /* days in a row she's finished the puzzle (win or lose — showing up counts) */

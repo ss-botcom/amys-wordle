@@ -1,0 +1,50 @@
+/* FROST · Dec 5 — wipe the window. Scoped to .fr */
+.fr { text-align: center; }
+.fr-window {
+  position: relative;
+  width: 270px;
+  height: 188px;
+  margin: 0 auto;
+  border: 9px solid #F6F1E8;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(107, 81, 66, 0.18), 0 8px 20px rgba(62, 44, 35, 0.2), inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  background: #2B3442;
+}
+.fr-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.fr-glass { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.fr-glass.fog { animation: fr-fog 0.7s ease; }
+.fr-bars i { position: absolute; background: #F6F1E8; box-shadow: 0 0 2px rgba(0, 0, 0, 0.2); pointer-events: none; }
+.fr-bars i:first-child { left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; }
+
+.fr-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  touch-action: none;
+  -webkit-backdrop-filter: blur(9px) saturate(0.85);
+  backdrop-filter: blur(9px) saturate(0.85);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  transition: opacity 1.2s ease, filter 1.2s ease;
+}
+.fr-cover canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.fr-cover.melt { opacity: 0; filter: blur(6px); }
+.fr-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem;
+  color: #6B7F92;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.fr-cover.night .fr-hint { color: #C9D6E4; }
+.fr-cover.ready .fr-hint { opacity: 0.85; animation: sd-pulse 2.4s ease-in-out infinite; }
+.fr-cover.wiping .fr-hint { opacity: 0; animation: none; }
+
+@keyframes fr-fog { from { opacity: 0; } to { opacity: 1; } }

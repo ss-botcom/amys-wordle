@@ -1,0 +1,71 @@
+/* BELLS · Dec 10 — ring them. Scoped to .bl */
+.bl { text-align: center; }
+.bl-garland { position: relative; height: 128px; }
+.bl-rope { position: absolute; left: 0; top: 0; width: 100%; height: 40px; }
+.bl-rope path { fill: none; stroke: #2F6B4F; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 2 3; }
+.bl-row { position: absolute; left: 0; right: 0; top: 4px; display: flex; justify-content: space-around; align-items: flex-start; }
+.bl-bell {
+  position: relative;
+  width: 50px;
+  height: 110px;
+  padding: 26px 0 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 8px;
+}
+.bl-bell::before { content: ""; position: absolute; left: 50%; top: 9px; width: 2px; height: 20px; margin-left: -1px; background: #9C7420; }
+.bl-bow { position: absolute; left: 50%; top: 4px; width: 26px; height: 14px; margin-left: -13px; z-index: 2; }
+.bl-bell > svg:last-child { width: var(--s); height: calc(var(--s) * 1.17); display: block; margin: 0 auto; overflow: visible; }
+.bl-bell.ring { animation: bl-swing 0.9s ease-out; }
+.bl-bell.ring .bl-clapper { animation: bl-clap 0.9s ease-out; transform-box: fill-box; transform-origin: 50% -400%; }
+.bl-bell.ring > svg:last-child { animation: bl-glow 0.9s ease-out; }
+
+.bl-sleigh {
+  position: fixed;
+  left: 0;
+  top: 20vh;
+  width: 220px;
+  z-index: 200;
+  pointer-events: none;
+  animation: bl-fly 3.2s cubic-bezier(0.4, 0.1, 0.6, 0.9) forwards;
+}
+.bl-sleigh svg { width: 100%; height: auto; transform: scaleX(-1); filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25)); }
+.bl-spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FFE08A;
+  box-shadow: 0 0 8px 2px rgba(255, 220, 120, 0.8);
+  z-index: 199;
+  pointer-events: none;
+  animation: bl-spark 1.2s ease-out forwards;
+}
+
+@keyframes bl-swing { 15% { transform: rotate(18deg); } 35% { transform: rotate(-14deg); } 55% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
+@keyframes bl-clap { 15% { transform: rotate(-22deg); } 35% { transform: rotate(18deg); } 55% { transform: rotate(-8deg); } }
+@keyframes bl-fly {
+  from { transform: translate(-260px, 40px) rotate(6deg); }
+  50% { transform: translate(calc(50vw - 110px), -10px) rotate(-4deg); }
+  to { transform: translate(calc(100vw + 40px), -60px) rotate(-10deg); }
+}
+.bl-moon {
+  position: fixed;
+  left: 50%;
+  top: 14vh;
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #FFF8E1, #F3E3B5 70%);
+  box-shadow: 0 0 40px 12px rgba(255, 240, 200, 0.45);
+  z-index: 198;
+  pointer-events: none;
+  animation: bl-moon 4.2s ease forwards;
+}
+@keyframes bl-moon { 0% { opacity: 0; transform: scale(0.8); } 20%, 75% { opacity: 0.95; transform: none; } 100% { opacity: 0; } }
+@keyframes bl-glow { 0%, 40% { filter: drop-shadow(0 0 10px rgba(247, 215, 116, 0.9)); } to { filter: none; } }
+@keyframes bl-spark { to { opacity: 0; transform: translateY(30px) scale(0.3); } }
+
+@media (prefers-reduced-motion: reduce) { .bl-bell.ring, .bl-bell.ring .bl-clapper { animation: none; } }
